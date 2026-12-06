@@ -6,7 +6,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "line.txt"), encoding="utf-8") as f:
         text = f.read().strip()
-    if not text or "\n" in text:
+    if not text or "\n" in text or any(ord(c) < 32 for c in text):
         sys.exit("entry must be a single non-empty line")
     if len(text.split()) >= 15:
         sys.exit("entry must be under fifteen words")
